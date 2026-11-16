@@ -163,10 +163,12 @@ from agate.tableset.from_csv import from_csv
 from agate.tableset.from_json import from_json
 from agate.tableset.having import having
 from agate.tableset.line_chart import line_chart
+from agate.tableset.load import load
 from agate.tableset.merge import merge
 from agate.tableset.print_structure import print_structure
 from agate.tableset.proxy_methods import (bins, compute, denormalize, distinct, exclude, find, group_by, homogenize,
                                           join, limit, normalize, order_by, pivot, select, where)
+from agate.tableset.publish import publish
 from agate.tableset.scatterplot import scatterplot
 from agate.tableset.to_csv import to_csv
 from agate.tableset.to_json import to_json
@@ -188,11 +190,13 @@ TableSet.homogenize = homogenize
 TableSet.join = join
 TableSet.limit = limit
 TableSet.line_chart = line_chart
+TableSet.load = load
 TableSet.merge = merge
 TableSet.normalize = normalize
 TableSet.order_by = order_by
 TableSet.pivot = pivot
 TableSet.print_structure = print_structure
+TableSet.publish = publish
 TableSet.scatterplot = scatterplot
 TableSet.select = select
 TableSet.to_csv = to_csv

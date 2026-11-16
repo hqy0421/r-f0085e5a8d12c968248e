@@ -37,3 +37,38 @@ class FieldSizeLimitError(Exception):  # pragma: no cover
             'CSV contains a field longer than the maximum length of %i characters on line %i. Try raising the maximum '
             'with the field_size_limit parameter, or try setting quoting=csv.QUOTE_NONE.' % (limit, line_number)
         )
+
+
+class SnapshotError(Exception):
+    """
+    Base class for errors raised by :meth:`.TableSet.publish` and
+    :meth:`.TableSet.load`.
+    """
+    pass
+
+
+class SnapshotNotFoundError(SnapshotError, OSError):
+    """
+    No complete published snapshot exists at the specified path. Either
+    nothing has ever been published there or the requested version does not
+    exist.
+    """
+    pass
+
+
+class CorruptSnapshotError(SnapshotError):
+    """
+    A published snapshot is damaged or inconsistent and can not be loaded.
+    Previously published versions are never modified by publishing, so an
+    older version may still be loadable.
+    """
+    pass
+
+
+class SnapshotSerializationError(SnapshotError, TypeError):
+    """
+    A :class:`.TableSet` contains data that can not be serialized into a
+    snapshot, such as an unsupported group key or a custom
+    :class:`.DataType` subclass.
+    """
+    pass

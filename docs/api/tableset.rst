@@ -29,6 +29,7 @@ Creating
 
     agate.TableSet.from_csv
     agate.TableSet.from_json
+    agate.TableSet.load
 
 Saving
 ------
@@ -38,6 +39,7 @@ Saving
 
     agate.TableSet.to_csv
     agate.TableSet.to_json
+    agate.TableSet.publish
 
 Processing
 ----------

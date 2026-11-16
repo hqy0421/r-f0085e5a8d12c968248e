@@ -1,6 +1,7 @@
 1.14.3 - Unreleased
 -------------------
 
+- feat: :meth:`.TableSet.publish` and :meth:`.TableSet.load` atomically publish and read back a complete, self-describing dataset snapshot. Data, grouping structure and type information take effect together; an interrupted publish leaves readers on the previous complete version, and a load in progress always reads a single consistent version. Round-trips preserve nested groupings, group key types, empty tables, row names and per-table column types, and never convert empty strings or literal ``NA`` to nulls or pass :class:`decimal.Decimal` through :class:`float`.
 - feat: :class:`.Median`, :class:`.Percentiles`, :class:`.Quartiles`, :class:`.Quintiles`, :class:`.Deciles` and :class:`.IQR` can be applied to :class:`.TimeDelta` columns, like :class:`.Sum` and :class:`.Mean`.
 - fix: :meth:`.Table.distinct` now deduplicates rows when ``key`` is a sequence of column names.
 - fix: :class:`.Rank` ranks null values last when ``reverse=True``.
